@@ -1,0 +1,30 @@
+# C/C++ build artifacts
+*.o
+*.out
+*.i
+*.a
+*.so
+a.out
+
+# Local executables produced by lab builds
+1.1/hello
+1.1/sum
+1.1/world
+1.1/a-world.o
+1.1/a-world.s
+LAB-1/sizeof32
+lab1/test
+lab2/m32
+lab2/memory
+lab2/var
+lab5/tinyshell-handout-hit/tsh
+lab5/tinyshell-handout-hit/tshref
+lab5/tinyshell-handout-hit/tshref-*
+
+# Office lock/temp files
+~$*
+*.tmp
+
+# Editor/system files
+.DS_Store
+.vscode/

@@ -1,0 +1,12 @@
+This is bomb 71.
+
+It belongs to 2024111997 (stan.edu.cn)
+
+refresh
+
+./bomb solution.txt
+p /s(char*)($rsi)
+p /s(char*)($rdi)
+set $rax=0
+finish
+p *(int*)($rbp - 0x30)

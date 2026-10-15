@@ -1,0 +1,79 @@
+
+floatequ.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+#include <stdio.h>
+
+int main()
+{
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   %rbp
+   5:	48 89 e5             	mov    %rsp,%rbp
+   8:	48 83 ec 10          	sub    $0x10,%rsp
+	float a = 646616.10;
+   c:	f3 0f 10 05 00 00 00 	movss  0x0(%rip),%xmm0        # 14 <main+0x14>
+  13:	00 
+  14:	f3 0f 11 45 f4       	movss  %xmm0,-0xc(%rbp)
+	float b = 234732.45;
+  19:	f3 0f 10 05 00 00 00 	movss  0x0(%rip),%xmm0        # 21 <main+0x21>
+  20:	00 
+  21:	f3 0f 11 45 f8       	movss  %xmm0,-0x8(%rbp)
+
+	float c = a + b;
+  26:	f3 0f 10 45 f4       	movss  -0xc(%rbp),%xmm0
+  2b:	f3 0f 58 45 f8       	addss  -0x8(%rbp),%xmm0
+  30:	f3 0f 11 45 fc       	movss  %xmm0,-0x4(%rbp)
+
+	printf("%.2lf\n", a);
+  35:	66 0f ef c9          	pxor   %xmm1,%xmm1
+  39:	f3 0f 5a 4d f4       	cvtss2sd -0xc(%rbp),%xmm1
+  3e:	66 48 0f 7e c8       	movq   %xmm1,%rax
+  43:	66 48 0f 6e c0       	movq   %rax,%xmm0
+  48:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 4f <main+0x4f>
+  4f:	48 89 c7             	mov    %rax,%rdi
+  52:	b8 01 00 00 00       	mov    $0x1,%eax
+  57:	e8 00 00 00 00       	call   5c <main+0x5c>
+	printf("%.2lf\n", b);
+  5c:	66 0f ef d2          	pxor   %xmm2,%xmm2
+  60:	f3 0f 5a 55 f8       	cvtss2sd -0x8(%rbp),%xmm2
+  65:	66 48 0f 7e d0       	movq   %xmm2,%rax
+  6a:	66 48 0f 6e c0       	movq   %rax,%xmm0
+  6f:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 76 <main+0x76>
+  76:	48 89 c7             	mov    %rax,%rdi
+  79:	b8 01 00 00 00       	mov    $0x1,%eax
+  7e:	e8 00 00 00 00       	call   83 <main+0x83>
+	printf("%.2lf\n", c);
+  83:	66 0f ef db          	pxor   %xmm3,%xmm3
+  87:	f3 0f 5a 5d fc       	cvtss2sd -0x4(%rbp),%xmm3
+  8c:	66 48 0f 7e d8       	movq   %xmm3,%rax
+  91:	66 48 0f 6e c0       	movq   %rax,%xmm0
+  96:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 9d <main+0x9d>
+  9d:	48 89 c7             	mov    %rax,%rdi
+  a0:	b8 01 00 00 00       	mov    $0x1,%eax
+  a5:	e8 00 00 00 00       	call   aa <main+0xaa>
+
+	if (c == 881348.55)
+  aa:	66 0f ef c0          	pxor   %xmm0,%xmm0
+  ae:	f3 0f 5a 45 fc       	cvtss2sd -0x4(%rbp),%xmm0
+  b3:	66 0f 2e 05 00 00 00 	ucomisd 0x0(%rip),%xmm0        # bb <main+0xbb>
+  ba:	00 
+  bb:	7a 1b                	jp     d8 <main+0xd8>
+  bd:	66 0f 2e 05 00 00 00 	ucomisd 0x0(%rip),%xmm0        # c5 <main+0xc5>
+  c4:	00 
+  c5:	75 11                	jne    d8 <main+0xd8>
+		printf("OK!\n");
+  c7:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # ce <main+0xce>
+  ce:	48 89 c7             	mov    %rax,%rdi
+  d1:	e8 00 00 00 00       	call   d6 <main+0xd6>
+  d6:	eb 0f                	jmp    e7 <main+0xe7>
+	else
+		printf("Error!\n");
+  d8:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # df <main+0xdf>
+  df:	48 89 c7             	mov    %rax,%rdi
+  e2:	e8 00 00 00 00       	call   e7 <main+0xe7>
+  e7:	b8 00 00 00 00       	mov    $0x0,%eax
+  ec:	c9                   	leave
+  ed:	c3                   	ret
